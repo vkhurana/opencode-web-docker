@@ -45,19 +45,6 @@ docker build --build-arg OPENCODE_VERSION=2.4.5 -t opencode-web .
 - `~/.local/share/opencode` — sessions and provider credentials
 - SSH key mount is commented out in `compose.yml`; uncomment if you use Git over SSH
 
-## Remote Access
-
-The server always requires a password (`OPENCODE_PASSWORD`, or a generated one from
-`docker compose logs opencode`). The port stays bound to `127.0.0.1`, so to use it from
-another machine, tunnel through SSH instead of exposing the port:
-
-```bash
-ssh -L 4096:localhost:4096 <host>
-# then open http://localhost:4096 locally
-```
-
-Set a fixed `OPENCODE_PASSWORD` so one login persists (the session cookie lasts ~400 days).
-
 ## Plain Docker
 
 ```bash
