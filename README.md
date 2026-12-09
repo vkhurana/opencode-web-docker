@@ -4,6 +4,14 @@ Minimal container for running [OpenCode 2](https://opencode.ai/v2/docs) in web m
 
 Includes dev tools: `gh`, `git`, `git-lfs`, `ripgrep`, `fd`, `jq`, `less`, `nano`, `patch`, `procps`, `unzip`, and passwordless `sudo` for the `opencode` user.
 
+## Prebuilt Image
+
+A multi-arch (`amd64`, `arm64`) image is published to GHCR on every push to `main` and rebuilt nightly:
+
+```bash
+docker pull ghcr.io/vkhurana/opencode-web-docker:latest
+```
+
 ## Quick Start
 
 ```bash
