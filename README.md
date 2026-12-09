@@ -45,6 +45,36 @@ docker build --build-arg OPENCODE_VERSION=2.4.5 -t opencode-web .
 - `~/.local/share/opencode` — sessions and provider credentials
 - SSH key mount is commented out in `compose.yml`; uncomment if you use Git over SSH
 
+## Docker Compose Example
+
+Drop this into your own `compose.yml` (uses the published image; add `build: .` instead of `image:` to build locally):
+
+```yaml
+services:
+  opencode:
+    image: ghcr.io/vkhurana/opencode-web-docker:latest
+    ports:
+      - "127.0.0.1:4096:4096"
+    volumes:
+      - ./:/workspace
+      - ${HOME}/.config/opencode:/home/opencode/.config/opencode
+      - ${HOME}/.local/share/opencode:/home/opencode/.local/share/opencode
+    environment:
+      - HOME=/home/opencode
+      - OPENCODE_PASSWORD
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /workspace
+    command: ["serve", "--hostname", "0.0.0.0", "--port", "4096"]
+    restart: unless-stopped
+```
+
+Run it with:
+
+```bash
+mkdir -p "$HOME/.config/opencode" "$HOME/.local/share/opencode"
+OPENCODE_PASSWORD=secret docker compose up -d
+```
+
 ## Plain Docker
 
 ```bash
