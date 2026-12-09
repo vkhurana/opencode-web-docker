@@ -75,6 +75,22 @@ mkdir -p "$HOME/.config/opencode" "$HOME/.local/share/opencode"
 OPENCODE_PASSWORD=secret docker compose up -d
 ```
 
+## Themes
+
+OpenCode 2 has two theme systems:
+
+- **Terminal themes** (also apply in the web UI's built-in terminal): drop JSON theme
+  files (`https://opencode.ai/theme.json` format) into `~/.config/opencode/themes/` on
+  the host — already mounted into the container — and select one via `Ctrl+P → Theme`
+  or `theme.name` in `~/.config/opencode/cli.json`. Project-scoped themes go in
+  `.opencode/themes/` inside the workspace.
+- **Web UI theme picker**: currently only lists built-in themes and a light/dark toggle.
+  Custom desktop themes (`https://opencode.ai/desktop-theme.json` format, exportable
+  from [opencode.ai/theme](https://opencode.ai/theme/)) are not loaded from disk yet —
+  tracked upstream in [anomalyco/opencode#54235](https://github.com/anomalyco/opencode/issues/54235).
+  Until then, custom GUI themes can only be registered through a GUI plugin
+  (`ctx.add(Theme, ...)`).
+
 ## Plain Docker
 
 ```bash
