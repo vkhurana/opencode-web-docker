@@ -1,0 +1,21 @@
+services:
+  opencode:
+    build: .
+    image: opencode-web:latest
+    hostname: opencode-web
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /workspace
+    environment:
+      - HOME=/home/opencode
+      - GH_TOKEN
+      - OPENCODE_PASSWORD
+    volumes:
+      - ${PROJECT_PATH:-./}:/workspace
+      - ${HOME}/.config/opencode:/home/opencode/.config/opencode
+      - ${OPENCODE_DATA_DIR:-${HOME}/.local/share/opencode}:/home/opencode/.local/share/opencode
+      # Uncomment to use Git over SSH:
+      # - ${HOME}/.ssh/id_ed25519:/home/opencode/.ssh/id_ed25519:ro
+    ports:
+      - "${OPENCODE_BIND_HOST:-127.0.0.1}:${OPENCODE_PORT:-4096}:4096"
+    command: ["serve", "--hostname", "0.0.0.0", "--port", "4096"]
+    restart: unless-stopped
